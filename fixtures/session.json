@@ -1,0 +1,152 @@
+{
+  "synthetic": true,
+  "schemaVersion": 1,
+  "entities": {
+    "sources": [
+      {
+        "id": "L1",
+        "owner": "F1",
+        "security": "S",
+        "units": "1000",
+        "due": "2026-12-10",
+        "feeBps": 300
+      },
+      {
+        "id": "L2",
+        "owner": "F2",
+        "security": "S",
+        "units": "700",
+        "due": "2026-12-02",
+        "feeBps": 500
+      }
+    ],
+    "accounts": [
+      {
+        "id": "D1",
+        "cash": "200000"
+      },
+      {
+        "id": "D2",
+        "cash": "100000"
+      }
+    ],
+    "security": {
+      "id": "S",
+      "price": "100",
+      "collateralBps": 10500,
+      "dividend": "3",
+      "recordDate": "2026-11-30"
+    }
+  },
+  "events": [
+    {
+      "id": "e001",
+      "sequence": 1,
+      "observedAt": "2026-11-27T00:00:01+00:00",
+      "type": "locate",
+      "payload": {
+        "id": "LC1",
+        "source": "L1",
+        "account": "D1",
+        "units": "800",
+        "expires": "2026-11-28"
+      }
+    },
+    {
+      "id": "e002",
+      "sequence": 2,
+      "observedAt": "2026-11-27T00:00:02+00:00",
+      "type": "short_fill",
+      "payload": {
+        "id": "T1",
+        "locate": "LC1",
+        "units": "600",
+        "settleDate": "2026-11-30"
+      }
+    },
+    {
+      "id": "e003",
+      "sequence": 3,
+      "observedAt": "2026-11-27T00:00:03+00:00",
+      "type": "loan_delivery",
+      "payload": {
+        "loan": "LC1",
+        "units": "400"
+      }
+    },
+    {
+      "id": "e004",
+      "sequence": 4,
+      "observedAt": "2026-11-27T00:00:04+00:00",
+      "type": "recall",
+      "payload": {
+        "id": "RC1",
+        "source": "L1",
+        "units": "500",
+        "deadline": "2026-12-01"
+      }
+    },
+    {
+      "id": "e005",
+      "sequence": 5,
+      "observedAt": "2026-11-27T00:00:05+00:00",
+      "type": "replacement_offer",
+      "payload": {
+        "source": "L2",
+        "units": "300",
+        "deliveryDate": "2026-12-01"
+      }
+    },
+    {
+      "id": "e006",
+      "sequence": 6,
+      "observedAt": "2026-11-27T00:00:06+00:00",
+      "type": "dividend",
+      "payload": {
+        "security": "S",
+        "amount": "3",
+        "recordDate": "2026-11-30"
+      }
+    },
+    {
+      "id": "e007",
+      "sequence": 7,
+      "observedAt": "2026-11-27T00:00:07+00:00",
+      "type": "buyin_fill",
+      "payload": {
+        "recall": "RC1",
+        "units": "200",
+        "price": "105"
+      }
+    },
+    {
+      "id": "e008",
+      "sequence": 8,
+      "observedAt": "2026-11-27T00:00:08+00:00",
+      "type": "loan_delivery",
+      "payload": {
+        "loan": "replacement-L2",
+        "units": "200"
+      }
+    },
+    {
+      "id": "e009",
+      "sequence": 9,
+      "observedAt": "2026-11-27T00:00:09+00:00",
+      "type": "return_confirm",
+      "payload": {
+        "source": "L1",
+        "units": "200"
+      }
+    },
+    {
+      "id": "e010",
+      "sequence": 10,
+      "observedAt": "2026-11-27T00:00:10+00:00",
+      "type": "day_close",
+      "payload": {
+        "date": "2026-12-01"
+      }
+    }
+  ]
+}
